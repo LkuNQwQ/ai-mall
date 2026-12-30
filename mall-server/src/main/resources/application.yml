@@ -1,0 +1,72 @@
+server:
+  port: 8080
+
+spring:
+  application:
+    name: ai-mall-server
+  datasource:
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    url: jdbc:mysql://${MALL_DB_HOST:127.0.0.1}:${MALL_DB_PORT:3306}/${MALL_DB_NAME:ai_mall}?serverTimezone=Asia/Shanghai&useUnicode=true&characterEncoding=utf-8&zeroDateTimeBehavior=convertToNull&useSSL=false&allowPublicKeyRetrieval=true
+    username: ${MALL_DB_USER:root}
+    password: ${MALL_DB_PASS:123456}
+  data:
+    redis:
+      host: ${MALL_REDIS_HOST:127.0.0.1}
+      port: ${MALL_REDIS_PORT:6379}
+      password: ${MALL_REDIS_PASS:}
+      database: 0
+  # Spring AI 1.0 OpenAI 兼容协议配置
+  # 支持无缝切换：DeepSeek (https://api.deepseek.com)、阿里云百炼通义千问 (https://dashscope.aliyuncs.com/compatible-mode)、本地 Ollama (http://localhost:11434)
+  ai:
+    openai:
+      api-key: ${OPENAI_API_KEY:sk-replace-with-your-key}
+      base-url: ${OPENAI_BASE_URL:https://dashscope.aliyuncs.com/compatible-mode}
+      chat:
+        options:
+          model: ${OPENAI_CHAT_MODEL:qwen-plus}
+          temperature: 0.4
+      embedding:
+        options:
+          model: ${OPENAI_EMBEDDING_MODEL:text-embedding-v3}
+
+mybatis-plus:
+  configuration:
+    map-underscore-to-camel-case: true
+  global-config:
+    db-config:
+      id-type: auto
+
+# Knife4j OpenAPI 3 文档配置（访问 http://localhost:8080/doc.html）
+springdoc:
+  api-docs:
+    enabled: true
+    path: /v3/api-docs
+  swagger-ui:
+    enabled: true
+    path: /swagger-ui.html
+knife4j:
+  enable: true
+  setting:
+    language: zh_cn
+
+# 商城自定义配置
+mall:
+  jwt:
+    merchant-secret-key: ${MALL_JWT_MERCHANT_SECRET:change-me-merchant-jwt-secret-key}
+    merchant-ttl: 604800000 # 7天
+    merchant-token-name: token
+    user-secret-key: ${MALL_JWT_USER_SECRET:change-me-client-jwt-secret-key}
+    user-ttl: 86400000 # 24小时
+    user-token-name: authentication
+  alioss:
+    endpoint: ${OSS_ENDPOINT:}
+    access-key-id: ${OSS_ACCESS_KEY_ID:}
+    access-key-secret: ${OSS_ACCESS_KEY_SECRET:}
+    bucket-name: ${OSS_BUCKET_NAME:}
+  wechat:
+    appid: ${WECHAT_APPID:}
+    secret: ${WECHAT_SECRET:}
+
+logging:
+  level:
+    com.mall: debug
